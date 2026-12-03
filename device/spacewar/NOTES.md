@@ -72,9 +72,10 @@ What this means for the port:
   header version isn't known yet (it takes the images, which a locked phone
   doesn't give without root or a fastboot read-back).
 - **Slot flags on a Qualcomm A/B phone live in the GPT attributes**, so
-  marking slot B bootable would be the narrow, per-device §3.1 exception
-  (the Pixel 4 family has one). None is written here, and none will be
-  until the device's entry exists.
+  marking slot B bootable would be a narrow, per-device exception:
+  CONTRIBUTING.md §3.1 describes it for Qualcomm A/B phones, and no device
+  has an entry yet. None is written here, and none will be until this
+  device's entry exists.
 - `modemst*`, `fsg`, `fsc`, `persist`, `devinfo`, `xbl*`, `abl*` and
   `vbmeta*` are never written (AGENTS.md).
 
