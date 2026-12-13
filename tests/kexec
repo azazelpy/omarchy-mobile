@@ -98,7 +98,7 @@ pass 'the installed system with a running modem or a used storage proxy is refus
 for state in inactive failed; do
   reset; installed; export MODEM_STATE=$state
   "$t/repo/bin/omamobile" kexec > "$t/log" 2>&1 || fail "a modem that is $state was refused"
-  grep -q -- "^loader .*--append=fbcon=font:TER16x32 systemd.mask=omamobile-modem-boot.target systemd.mask=omamobile-aoc.service systemd.mask=omamobile-fp.service$" "$t/calls" \
+  grep -q -- "^loader .*--append=fbcon=font:TER16x32 systemd.mask=omamobile-modem-boot.target systemd.mask=omamobile-modem.service systemd.mask=omamobile-aoc.service systemd.mask=omamobile-fp.service$" "$t/calls" \
     || fail 'the new boot is not told to leave the modem, the AoC and fingerprint off'
 done
 pass 'from the installed system the new boot starts without the modem, the AoC and fingerprint'

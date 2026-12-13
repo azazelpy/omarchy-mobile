@@ -89,8 +89,10 @@ Usage: [DEVICE=<codename>] omamobile <command>
                    DTB (vendor_kernel_boot, or vendor_boot without it). On the
                    installed system the modem must be stopped and fingerprint
                    not started this boot; the new boot starts without them and
-                   without the AoC
-  fastboot         Get the phone into fastboot without buttons (adb or reboot-to;
+                   without the AoC. From there the GPU doesn't start after the
+                   jump, so there is no session, and there is no boot slot, so
+                   reboot before a push
+  fastboot        Get the phone into fastboot without buttons (adb or reboot-to;
                    fallback behavior follows the device's boot method)
   flash            Flash the experiment images to slot B and boot them
                    (--from-slot-a: a development phone that fell back to stock on slot A)
@@ -1243,7 +1245,9 @@ cmd_kexec() {
   case $system in
     installed)
       kexec_installed_preflight "$ssh"
-      for unit in omamobile-modem-boot.target omamobile-aoc.service omamobile-fp.service; do
+      # The modem's service too: it can be enabled on its own, and sitd's
+      # drop-in requires it, so masking the boot target alone isn't enough
+      for unit in omamobile-modem-boot.target omamobile-modem.service omamobile-aoc.service omamobile-fp.service; do
         append+=" systemd.mask=$unit"
       done
       say "The new boot starts without the modem, the AoC (sound, sensors) and fingerprint"
