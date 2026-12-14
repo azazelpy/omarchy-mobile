@@ -93,7 +93,7 @@ Usage: [DEVICE=<codename>] omamobile <command>
                    without the AoC. From there the GPU doesn't start after the
                    jump, so there is no session, and there is no boot slot, so
                    reboot before a push
-  fastboot        Get the phone into fastboot without buttons (adb or reboot-to;
+  fastboot         Get the phone into fastboot without buttons (adb or reboot-to;
                    fallback behavior follows the device's boot method)
   flash            Flash the experiment images to slot B and boot them
                    (--from-slot-a: a development phone that fell back to stock on slot A)
